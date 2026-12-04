@@ -290,14 +290,14 @@
     <!-- Left: Icon + Title + User ID/Points -->
     <div class="flex items-center gap-1.5 sm:gap-2 min-w-0 flex-nowrap">
       <div class="relative w-7 h-7 rounded-lg bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center shadow-md overflow-hidden shrink-0">
-        <img class="app-icon-img w-full h-full object-cover" src="icon.png" alt="훌라 5" />
-        <span class="app-icon-fallback hidden w-full h-full items-center justify-center text-slate-950 font-black text-sm">7</span>
+        
+        <span class="flex w-full h-full items-center justify-center text-slate-950 font-black text-sm">7</span>
       </div>
       <h1 class="text-xs sm:text-base font-extrabold tracking-tight text-amber-100 leading-none whitespace-nowrap shrink-0">
         훌라 5
       </h1>
       <span id="header-user-badge" class="hidden items-center px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-amber-500/20 border border-amber-400/50 text-[11px] sm:text-xs font-extrabold text-amber-200 whitespace-nowrap shrink-0">
-        ID · 50,000P
+        ID · 0승 0패
       </span>
     </div>
 
@@ -316,9 +316,7 @@
         <span>💬</span><span class="hidden sm:inline ml-1">채팅</span>
         <span id="chat-unread-dot" class="hidden absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-rose-500 border border-slate-950"></span>
       </button>
-      <button id="btn-recharge" type="button" class="hidden items-center px-2 sm:px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-xs font-bold text-emerald-200 transition whitespace-nowrap" title="50,000P 이하일 때 50,000P로 충전">
-        충전
-      </button>
+      <button id="btn-recharge" type="button" class="hidden"></button>
       <button id="btn-rules" type="button" class="hidden items-center px-2 sm:px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/15 border border-white/10 text-xs font-semibold text-slate-100 transition whitespace-nowrap">
         규칙
       </button>
@@ -362,16 +360,16 @@
         <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-white/10">
           <div class="flex items-center gap-2.5">
             <div class="relative w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center shadow-lg border border-amber-200/40 overflow-hidden shrink-0">
-              <img class="app-icon-img w-full h-full object-cover" src="icon.png" alt="훌라 5 아이콘" />
-              <span class="app-icon-fallback hidden w-full h-full items-center justify-center text-slate-950 font-black text-xl">7</span>
+              
+              <span class="flex w-full h-full items-center justify-center text-slate-950 font-black text-xl">7</span>
             </div>
             <div>
               <h2 class="text-lg sm:text-xl font-black text-white leading-tight">훌라 5 로그인</h2>
-              <p class="text-[11px] text-emerald-200/85">신규 발급 시 50,000P 지급</p>
+              <p class="text-[11px] text-emerald-200/85">전적 기반 5인 온라인 훌라</p>
             </div>
           </div>
-          <span class="px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/35 text-[10px] font-bold text-amber-200 shrink-0">
-            50,000P
+          <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-[10px] font-bold text-emerald-200 shrink-0">
+            1승 1패 전적제
           </span>
         </div>
 
@@ -461,7 +459,7 @@
               <span class="text-slate-400 font-bold">ID</span>
               <span id="lobby-user-id" class="font-black text-white">-</span>
               <span class="text-white/20">|</span>
-              <span id="lobby-user-points" class="font-black text-amber-300">50,000P</span>
+              <span id="lobby-user-points" class="font-black text-emerald-300">0승 0패</span>
             </div>
             <button id="btn-lobby-logout" type="button" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-rose-500/25 border border-white/10 text-xs font-bold text-slate-200 transition">
               로그아웃
@@ -596,15 +594,7 @@
                     <button type="button" data-wr-wrap="false" class="wr-wrap-btn py-1 rounded font-bold border">끄기</button>
                   </div>
                 </div>
-                <div>
-                  <span class="block text-[10px] text-slate-400 mb-0.5">기본 포인트</span>
-                  <div id="wr-step-btns" class="grid grid-cols-4 gap-1">
-                    <button type="button" data-wr-step="100" class="wr-step-btn py-1 rounded font-bold border">100</button>
-                    <button type="button" data-wr-step="500" class="wr-step-btn py-1 rounded font-bold border">500</button>
-                    <button type="button" data-wr-step="1000" class="wr-step-btn py-1 rounded font-bold border">1천</button>
-                    <button type="button" data-wr-step="2000" class="wr-step-btn py-1 rounded font-bold border">2천</button>
-                  </div>
-                </div>
+
                 <div>
                   <span class="block text-[10px] text-slate-400 mb-0.5">스톱 기준</span>
                   <div id="wr-stop-btns" class="grid grid-cols-2 gap-1">
@@ -889,10 +879,9 @@
           </ul>
         </div>
         <div class="bg-white/5 border border-white/10 rounded-xl p-3">
-          <h4 class="font-bold text-amber-300 mb-1">4. 순위 차등 정산 &amp; 배수</h4>
-          <p class="text-slate-300">남은 손패 합계(A=1, 2~10=숫자, J=11, Q=12, K=13, 조커=20)가 낮을수록 높은 순위가 됩니다.<br/>
-          <strong>1등 우승</strong>(패자 포인트 전부 획득) / <strong>2등 -500P</strong> / <strong>3등 -1,000P</strong> / <strong>4등 -1,500P</strong> / <strong>5등 -2,000P</strong>.<br/>
-          훌라 승리 시 전체 ×2배, 미등록 패자(바가지) ×2배가 적용되며, 스톱 실패(독박) 시 스톱을 외친 사람이 전체 패자 몫을 혼자 부담합니다.</p>
+          <h4 class="font-bold text-amber-300 mb-1">4. 승패 전적제 안내</h4>
+          <p class="text-slate-300">게임머니나 마이너스 포인트 차감 없이 <strong>순수 승·패 전적</strong>으로만 기록됩니다.<br/>
+          <strong>1등 우승자 +1승</strong> / 나머지 플레이어 <strong>+1패</strong>가 기록되며, 남은 손패 점수(A=1, 2~10=숫자, J=11, Q=12, K=13, 조커=20)가 낮을수록 높은 순위가 됩니다.</p>
         </div>
       </div>
     </div>
@@ -1372,12 +1361,12 @@
           headerBadge.classList.toggle('hidden', !loggedIn);
           headerBadge.classList.toggle('inline-flex', loggedIn);
           if (loggedIn) {
-            headerBadge.textContent = `${auth.user.id} · ${Number(auth.user.points).toLocaleString('ko-KR')}P`;
+            headerBadge.textContent = `${auth.user.id} · ${Number(auth.user.wins || 0)}승 ${Number(auth.user.losses || 0)}패`;
           }
         }
 
         // 충전 버튼: 로그인 후 라운지(로비) 상단 규칙 왼쪽에 표시
-        if (btnRecharge) {
+        if (btnRecharge) { btnRecharge.classList.add('hidden'); btnRecharge.classList.remove('inline-flex'); } if (false && btnRecharge) {
           const showRecharge = loggedIn && isLobby;
           btnRecharge.classList.toggle('hidden', !showRecharge);
           btnRecharge.classList.toggle('inline-flex', showRecharge);
@@ -1462,7 +1451,7 @@
           const lobbyId = document.getElementById('lobby-user-id');
           const lobbyPts = document.getElementById('lobby-user-points');
           if (lobbyId) lobbyId.textContent = auth.user.id;
-          if (lobbyPts) lobbyPts.textContent = `${Number(auth.user.points).toLocaleString('ko-KR')}P`;
+          if (lobbyPts) lobbyPts.textContent = `${Number(auth.user.wins || 0)}승 ${Number(auth.user.losses || 0)}패`;
         }
       }
 
@@ -1606,7 +1595,7 @@
       }
 
       function completeLogin(user) {
-        auth.user = { id: user.id, points: Number(user.points ?? INITIAL_POINTS) };
+        const recMap = loadRecordDB(); const uRec = recMap[user.id] || { wins: 0, losses: 0 }; auth.user = { id: user.id, wins: Number(user.wins ?? uRec.wins ?? 0), losses: Number(user.losses ?? uRec.losses ?? 0) };
         auth.sessionToken = user.token || '';
         profile.nickname = auth.user.id;
         profile.avatar = '👤';
@@ -1618,7 +1607,7 @@
         syncHeaderUI();
         startLobbyRoomsPolling();
         sfx.meld();
-        showToast(`${auth.user.id}님 환영합니다! 보유 ${auth.user.points.toLocaleString('ko-KR')}P`, 'success');
+        showToast(`${auth.user.id}님 환영합니다! (${auth.user.wins}승 ${auth.user.losses}패)`, 'success');
       }
 
       function logoutUser() {
@@ -1642,6 +1631,31 @@
         document.getElementById('login-pw').value = '';
         syncHeaderUI();
         showToast('로그아웃되었습니다.', 'info');
+      }
+
+            const RECORD_DB_KEY = 'hoola5_records_db_v1';
+      function loadRecordDB() {
+        try { return JSON.parse(localStorage.getItem(RECORD_DB_KEY) || '{}'); } catch (_) { return {}; }
+      }
+      function saveRecordDB(map) {
+        try { localStorage.setItem(RECORD_DB_KEY, JSON.stringify(map)); } catch (_) {}
+      }
+      function settleUserRecord(isWin, roundKey) {
+        if (!auth.user || !roundKey || auth.lastSettledRoundKey === roundKey) return;
+        auth.lastSettledRoundKey = roundKey;
+        if (isWin) auth.user.wins = Number(auth.user.wins || 0) + 1;
+        else auth.user.losses = Number(auth.user.losses || 0) + 1;
+        const map = loadRecordDB();
+        map[auth.user.id] = { wins: auth.user.wins, losses: auth.user.losses };
+        saveRecordDB(map);
+        wsAuthRequest({
+          t: 'hoola_auth_update_record',
+          id: auth.user.id,
+          isWin: Boolean(isWin),
+          roundKey,
+          token: auth.sessionToken || ''
+        }, 3000);
+        syncHeaderUI();
       }
 
       function settleUserPoints(delta, roundKey) {
@@ -3050,6 +3064,8 @@
             avatar: p.avatar,
             isAI: p.isAI,
             totalScore: p.totalScore,
+            wins: p.wins || 0,
+            losses: p.losses || 0,
             hasMeldedBeforeThisTurn: p.hasMeldedBeforeThisTurn,
             meldedThisTurn: p.meldedThisTurn,
             turnCount: p.turnCount || 0,
@@ -3161,9 +3177,8 @@
 
         if (state.phase === 'round_over' && state.lastResultModal) {
           const r = state.lastResultModal;
-          if (!r.aborted && Array.isArray(r.deltas)) {
-            const myDelta = r.deltas[state.viewingPlayerIdx] || 0;
-            settleUserPoints(myDelta, `${net.roomCode}_${state.round}_${r.title}`);
+          if (!r.aborted) {
+            settleUserRecord(r.winnerIdx === state.viewingPlayerIdx, `${net.roomCode}_${state.round}_${r.title}`);
           }
           showResultModal(r.winnerIdx, r.deltas, r.title, r.subtitle, r.isHoola, Boolean(r.aborted), r.ranks || null);
         } else {
@@ -3384,11 +3399,7 @@
         });
         const previewEl = document.getElementById('wr-step-preview');
         if (previewEl) {
-          const parts = [];
-          for (let r = 2; r <= net.room.maxPlayers; r++) {
-            parts.push(`${r}등 -${((r - 1) * curStep).toLocaleString('ko-KR')}P`);
-          }
-          previewEl.textContent = `1등 우승 / ${parts.join(' / ')}`;
+          previewEl.textContent = '1등 우승자 +1승 / 나머지 플레이어 +1패 (전적제)';
         }
 
         const startBtn = document.getElementById('btn-host-start-online');
@@ -3467,6 +3478,8 @@
           isAI: seat.isAI,
           hand: [],
           totalScore: 0,
+          wins: 0,
+          losses: 0,
           hasMeldedBeforeThisTurn: false,
           meldedThisTurn: false,
           turnCount: 0,
@@ -4028,10 +4041,11 @@
 
       function applyRoundScores(deltas, winnerIdx, title, subtitle, isHoola = false, ranks = null) {
         state.players.forEach((p, idx) => {
-          p.totalScore += deltas[idx];
+          if (idx === winnerIdx) p.wins = (p.wins || 0) + 1;
+          else p.losses = (p.losses || 0) + 1;
         });
-        if (auth.user && typeof deltas[state.viewingPlayerIdx] === 'number') {
-          settleUserPoints(deltas[state.viewingPlayerIdx], `${net.roomCode || 'local'}_${state.round}_${title}`);
+        if (auth.user) {
+          settleUserRecord(state.viewingPlayerIdx === winnerIdx, `${net.roomCode || 'local'}_${state.round}_${title}`);
         }
         state.roundHistory.push({
           round: state.round,
@@ -4289,7 +4303,7 @@
                   <span class="text-xs font-bold text-white truncate">${escapeHTML(p.name)}</span>
                 </div>
                 <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-black/40 text-amber-300 shrink-0">
-                  ${formatPts(p.totalScore)}
+                  ${p.wins || 0}승 ${p.losses || 0}패
                 </span>
               </div>
               <div class="flex items-center justify-between gap-2 mt-0.5">
@@ -4525,10 +4539,10 @@
                   ${!aborted && !isWinner && !p.hasMeldedBeforeThisTurn && !p.meldedThisTurn ? '<span class="px-1.5 py-0.5 rounded bg-rose-500/30 text-rose-200 text-[10px] font-bold">바가지 2배</span>' : ''}
                 </div>
                 <div class="text-right shrink-0">
-                  <span class="text-sm font-black ${delta >= 0 ? 'text-emerald-300' : 'text-rose-400'}">
-                    ${formatPts(delta)}
+                  <span class="text-sm font-black ${isWinner ? 'text-emerald-300' : 'text-slate-300'}">
+                    ${aborted ? '-' : (isWinner ? '🏆 +1승' : '+1패')}
                   </span>
-                  <span class="block text-[10px] text-slate-400">누적 ${formatPts(p.totalScore)}</span>
+                  <span class="block text-[10px] text-slate-400">전적 ${p.wins || 0}승 ${p.losses || 0}패</span>
                 </div>
               </div>
               <div class="mt-2 flex flex-wrap gap-1 items-center text-xs">
@@ -4574,7 +4588,7 @@
         document.getElementById('issued-id-val').textContent = res.user.id;
         document.getElementById('issued-pw-val').textContent = res.user.password;
         document.getElementById('issued-account-box').classList.remove('hidden');
-        setLoginStatus(`ID [${res.user.id}] 발급 완료 (50,000P)`, 'success');
+        setLoginStatus(`ID [${res.user.id}] 발급 완료`, 'success');
         sfx.thankyou();
       });
 
