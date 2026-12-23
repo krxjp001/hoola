@@ -343,11 +343,7 @@
   <main class="flex-1 flex flex-col relative table-rim overflow-hidden">
 
     <!-- Top Quick Bar (Above Login & Lobby: YouTube + Admin-Only Password Reset) -->
-    <div id="top-utility-bar" class="w-full px-2.5 pt-2.5 pb-0.5 flex items-center justify-center gap-2 z-20 shrink-0">
-      <a id="btn-youtube-link" href="https://www.youtube.com/@02826k" target="_blank" rel="noopener noreferrer"
-        class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-red-600/90 hover:bg-red-500 border border-red-400/50 text-white text-xs sm:text-sm font-black shadow transition active:scale-[0.98] whitespace-nowrap">
-        <span>▶</span><span>유튜브 바로가기</span>
-      </a>
+    <div id="top-utility-bar" class="hidden w-full px-2.5 pt-2.5 pb-0.5 items-center justify-center gap-2 z-20 shrink-0">
       <button id="btn-admin-pw" type="button"
         class="hidden items-center gap-1 px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/55 text-amber-200 text-xs sm:text-sm font-black shadow transition active:scale-[0.98] whitespace-nowrap">
         <span>🔑</span><span>비밀번호변경</span>
@@ -355,7 +351,7 @@
     </div>
 
     <!-- ==================== LOGIN SCREEN (Compact, No Scroll) ==================== -->
-    <section id="login-screen" class="flex-1 flex items-start sm:items-center justify-center pt-2.5 px-2.5 pb-4 sm:p-4">
+    <section id="login-screen" class="flex items-start justify-center pt-2.5 px-2.5 pb-2 sm:pt-5 sm:px-4 sm:pb-3">
       <div class="w-full max-w-md bg-slate-950/88 backdrop-blur-xl border border-amber-500/35 rounded-2xl shadow-2xl p-3.5 sm:p-5 animate-fade-up">
         <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-white/10">
           <div class="flex items-center gap-2.5">
@@ -428,7 +424,7 @@
     </section>
 
     <!-- ==================== LOBBY SCREEN ==================== -->
-    <section id="lobby-screen" class="hidden flex-1 flex items-center justify-center p-3 sm:p-5">
+    <section id="lobby-screen" class="hidden flex items-start justify-center pt-3 px-2.5 pb-2 sm:pt-5 sm:px-4 sm:pb-3">
       <div class="w-full max-w-2xl bg-slate-950/85 backdrop-blur-xl border border-amber-500/30 rounded-2xl shadow-2xl p-4 sm:p-6 animate-fade-up">
         <div class="flex items-center justify-between gap-3 pb-3 border-b border-white/10">
           <div>
@@ -781,6 +777,97 @@
         </div>
       </div>
     </section>
+
+  <!-- ==================== RECOMMENDED APPS (Login & Lobby Only) ==================== -->
+  <section id="recommended-apps-section" class="w-full px-2.5 sm:px-4 pt-1 pb-6 z-10">
+    <div id="recommended-apps-card" class="w-full max-w-md mx-auto bg-slate-950/88 backdrop-blur-xl border border-amber-500/35 rounded-2xl shadow-2xl p-3">
+      <div class="flex items-center justify-between mb-2 px-0.5">
+        <h2 class="text-xs sm:text-sm font-extrabold text-amber-100 tracking-tight">추천 앱</h2>
+        <span class="text-[10px] font-medium text-emerald-200/70">8개</span>
+      </div>
+      <div class="grid grid-cols-2 gap-1.5">
+        <a href="https://play.google.com/store/apps/details?id=com.vusana.aigame" target="_blank" rel="noopener noreferrer"
+          class="flex items-center gap-2 px-2 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-amber-400/35 transition group min-w-0">
+          <img src="https://aigameroom.pages.dev/icon.png" alt="AI게임장" loading="lazy" class="w-9 h-9 rounded-[9px] object-cover shrink-0 bg-slate-900 shadow" />
+          <div class="min-w-0 flex-1">
+            <div class="text-xs font-bold text-white truncate leading-tight">AI게임장</div>
+            <div class="text-[10px] text-emerald-200/75 truncate leading-tight mt-0.5">여러 게임을 한곳에서</div>
+          </div>
+          <span class="text-emerald-200/40 group-hover:text-amber-300 text-sm leading-none shrink-0 transition">›</span>
+        </a>
+
+        <a href="https://play.google.com/store/apps/details?id=vusana.game.kingdoms" target="_blank" rel="noopener noreferrer"
+          class="flex items-center gap-2 px-2 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-amber-400/35 transition group min-w-0">
+          <img src="https://2kingdoms.pages.dev/icon.png" alt="삼국클래시" loading="lazy" class="w-9 h-9 rounded-[9px] object-cover shrink-0 bg-slate-900 shadow" />
+          <div class="min-w-0 flex-1">
+            <div class="text-xs font-bold text-white truncate leading-tight">삼국클래시</div>
+            <div class="text-[10px] text-emerald-200/75 truncate leading-tight mt-0.5">삼국지 전략게임</div>
+          </div>
+          <span class="text-emerald-200/40 group-hover:text-amber-300 text-sm leading-none shrink-0 transition">›</span>
+        </a>
+
+        <a href="https://play.google.com/store/apps/details?id=vusana.game.landrich" target="_blank" rel="noopener noreferrer"
+          class="flex items-center gap-2 px-2 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-amber-400/35 transition group min-w-0">
+          <img src="https://landrich-ai.pages.dev/icon.png" alt="랜드리치" loading="lazy" class="w-9 h-9 rounded-[9px] object-cover shrink-0 bg-slate-900 shadow" />
+          <div class="min-w-0 flex-1">
+            <div class="text-xs font-bold text-white truncate leading-tight">랜드리치</div>
+            <div class="text-[10px] text-emerald-200/75 truncate leading-tight mt-0.5">세계 정복 전략 게임</div>
+          </div>
+          <span class="text-emerald-200/40 group-hover:text-amber-300 text-sm leading-none shrink-0 transition">›</span>
+        </a>
+
+        <a href="https://play.google.com/store/apps/details?id=vusana.shop.pick" target="_blank" rel="noopener noreferrer"
+          class="flex items-center gap-2 px-2 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-amber-400/35 transition group min-w-0">
+          <img src="https://vusana-ai.github.io/shop/icon.png" alt="특가픽" loading="lazy" class="w-9 h-9 rounded-[9px] object-cover shrink-0 bg-slate-900 shadow" />
+          <div class="min-w-0 flex-1">
+            <div class="text-xs font-bold text-white truncate leading-tight">특가픽</div>
+            <div class="text-[10px] text-emerald-200/75 truncate leading-tight mt-0.5">오늘의 특가 모음</div>
+          </div>
+          <span class="text-emerald-200/40 group-hover:text-amber-300 text-sm leading-none shrink-0 transition">›</span>
+        </a>
+
+        <a href="https://play.google.com/store/apps/details?id=study.sentence" target="_blank" rel="noopener noreferrer"
+          class="flex items-center gap-2 px-2 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-amber-400/35 transition group min-w-0">
+          <img src="https://file.vusana.workers.dev/apps/sentence.png" alt="매일 영문장" loading="lazy" class="w-9 h-9 rounded-[9px] object-cover shrink-0 bg-slate-900 shadow" />
+          <div class="min-w-0 flex-1">
+            <div class="text-xs font-bold text-white truncate leading-tight">매일 영문장</div>
+            <div class="text-[10px] text-emerald-200/75 truncate leading-tight mt-0.5">하루 한 문장 영어</div>
+          </div>
+          <span class="text-emerald-200/40 group-hover:text-amber-300 text-sm leading-none shrink-0 transition">›</span>
+        </a>
+
+        <a href="https://play.google.com/store/apps/details?id=study.phonics" target="_blank" rel="noopener noreferrer"
+          class="flex items-center gap-2 px-2 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-amber-400/35 transition group min-w-0">
+          <img src="https://vusana-ai.github.io/english/icon.png" alt="매일 영단어" loading="lazy" class="w-9 h-9 rounded-[9px] object-cover shrink-0 bg-slate-900 shadow" />
+          <div class="min-w-0 flex-1">
+            <div class="text-xs font-bold text-white truncate leading-tight">매일 영단어</div>
+            <div class="text-[10px] text-emerald-200/75 truncate leading-tight mt-0.5">매일 영어 단어 학습</div>
+          </div>
+          <span class="text-emerald-200/40 group-hover:text-amber-300 text-sm leading-none shrink-0 transition">›</span>
+        </a>
+
+        <a href="https://play.google.com/store/apps/details?id=study.korean" target="_blank" rel="noopener noreferrer"
+          class="flex items-center gap-2 px-2 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-amber-400/35 transition group min-w-0">
+          <img src="https://vusana-ai.github.io/korean/icon.png" alt="Daily Korean" loading="lazy" class="w-9 h-9 rounded-[9px] object-cover shrink-0 bg-slate-900 shadow" />
+          <div class="min-w-0 flex-1">
+            <div class="text-xs font-bold text-white truncate leading-tight">Daily Korean</div>
+            <div class="text-[10px] text-emerald-200/75 truncate leading-tight mt-0.5">Learn Korean daily</div>
+          </div>
+          <span class="text-emerald-200/40 group-hover:text-amber-300 text-sm leading-none shrink-0 transition">›</span>
+        </a>
+
+        <a href="https://play.google.com/store/apps/details?id=vusana.app.shh" target="_blank" rel="noopener noreferrer"
+          class="flex items-center gap-2 px-2 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-amber-400/35 transition group min-w-0">
+          <img src="https://file.vusana.workers.dev/icon.png" alt="쉿" loading="lazy" class="w-9 h-9 rounded-[9px] object-cover shrink-0 bg-slate-900 shadow" />
+          <div class="min-w-0 flex-1">
+            <div class="text-xs font-bold text-white truncate leading-tight">쉿</div>
+            <div class="text-[10px] text-emerald-200/75 truncate leading-tight mt-0.5">편리한대화</div>
+          </div>
+          <span class="text-emerald-200/40 group-hover:text-amber-300 text-sm leading-none shrink-0 transition">›</span>
+        </a>
+      </div>
+    </div>
+  </section>
   </main>
 
   <!-- IN-GAME CHAT MODAL (Online) -->
@@ -1436,9 +1523,20 @@
         }
 
         if (topUtilBar) {
-          const showTopBar = (scr === 'login' || scr === 'lobby');
+          const showTopBar = (loggedIn && auth.user.id === 'root' && isLobby);
           topUtilBar.classList.toggle('hidden', !showTopBar);
           topUtilBar.classList.toggle('flex', showTopBar);
+        }
+
+        const recAppsSection = document.getElementById('recommended-apps-section');
+        const recAppsCard = document.getElementById('recommended-apps-card');
+        if (recAppsSection) {
+          const showRecApps = (scr === 'login' || scr === 'lobby');
+          recAppsSection.classList.toggle('hidden', !showRecApps);
+        }
+        if (recAppsCard) {
+          recAppsCard.classList.toggle('max-w-md', scr === 'login');
+          recAppsCard.classList.toggle('max-w-2xl', scr === 'lobby');
         }
 
         if (btnAdminPw) {
