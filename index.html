@@ -39,7 +39,7 @@ html,body{margin:0;height:100%;background:#000;color:#cbd5e1;font-family:'Noto S
 <div id="ag-copy">© 2026 AI게임장. All rights reserved.</div>
 <script>
 (function(){'use strict';
-var V='20261231112435',P=[[34,252,122,94,54,237,15,103,39,247,44,66,159,252,187,231,230,186,203,131,148,45,26,172,26,25,152,5,34,219,14,160],[40,131,31,184,109,130,28,242,215,168,38,26,175,183,55,139,10,184,58,186,155,16,3,252,109,3,46,41,159,162,47,243]],INTRO='assets/aigame-intro.mp4';
+var V='20261231115400',C=[97,110,97,115,117,118],INTRO='assets/aigame-intro.mp4';
 var $=function(i){return document.getElementById(i)};
 var vid=$('ag-intro'),skip=$('ag-skip'),wait=$('ag-wait'),msg=$('ag-msg'),retry=$('ag-retry');
 var introDone=false,gameHtml=null,failMsg=null,mounted=false;
@@ -52,14 +52,19 @@ vid.addEventListener('click',function(){if(vid.muted){vid.muted=false}});
 try{vid.src=INTRO;var p=vid.play();if(p&&p.catch)p.catch(function(){vid.muted=true;var q=vid.play();if(q&&q.catch)q.catch(endIntro)})}catch(e){endIntro()}
 setTimeout(function(){if(!introDone&&vid.readyState<2)endIntro()},5000);
 setTimeout(endIntro,30000);
-function key(){var k=new Uint8Array(32);for(var i=0;i<32;i++)k[i]=P[0][i]^P[1][31-i];return k}
-function decode(buf){var b=new Uint8Array(buf);
- if(b.length<32||b[0]!==65||b[1]!==71||b[2]!==68||b[3]!==49)throw new Error('파일 형식이 맞지 않습니다');
+function word(){return String.fromCharCode.apply(null,C.slice().reverse())}
+function decode(text){
  if(!window.crypto||!crypto.subtle||typeof DecompressionStream==='undefined')throw new Error('이 브라우저(웹뷰)가 너무 오래되었습니다. 업데이트 후 다시 열어 주세요.');
- return crypto.subtle.importKey('raw',key(),'AES-GCM',false,['decrypt']).then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:b.subarray(4,16)},k,b.subarray(16))})
+ var i=text.indexOf('\n');if(i<0)throw new Error('파일 형식이 맞지 않습니다');
+ var bin=atob(text.slice(i+1).replace(/\s+/g,''));var b=new Uint8Array(bin.length);for(var j=0;j<bin.length;j++)b[j]=bin.charCodeAt(j);
+ if(b.length<45)throw new Error('파일 형식이 맞지 않습니다');
+ var salt=b.subarray(0,16),iv=b.subarray(16,28),ct=b.subarray(28);
+ return crypto.subtle.importKey('raw',new TextEncoder().encode(word()),'PBKDF2',false,['deriveKey'])
+ .then(function(base){return crypto.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:100000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt'])})
+ .then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:iv},k,ct)})
  .catch(function(e){throw new Error('index.html과 game.dat가 같은 빌드인지 확인해 주세요.')})
  .then(function(plain){return new Response(new Blob([plain]).stream().pipeThrough(new DecompressionStream('gzip'))).text()})}
-function load(fresh){fetch('game.dat?v='+V,{cache:fresh?'reload':'default'}).then(function(r){if(!r.ok)throw new Error('game.dat을 찾을 수 없습니다 ('+r.status+')');return r.arrayBuffer()})
+function load(fresh){fetch('game.dat?v='+V,{cache:fresh?'reload':'default'}).then(function(r){if(!r.ok)throw new Error('game.dat을 찾을 수 없습니다 ('+r.status+')');return r.text()})
  .then(decode).then(function(h){gameHtml=h;next()})
  .catch(function(e){if(!fresh)return load(true);failMsg='게임을 불러오지 못했습니다. '+(e&&e.message?e.message:'');next()})}
 retry.onclick=function(){failMsg=null;retry.style.display='none';$('ag-spin').style.display='';msg.textContent='게임을 불러오는 중…';load(true)};
