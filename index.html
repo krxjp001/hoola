@@ -21,7 +21,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
 <style>
 html,body{margin:0;height:100%;background:#000;color:#cbd5e1;font-family:'Noto Sans KR',sans-serif;overflow:hidden}
-#ag-intro{position:fixed;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+#ag-intro{position:fixed;inset:0;width:100%;height:100%;object-fit:contain;background:#000;opacity:0;transition:opacity .2s}
+#ag-intro.show{opacity:1}
+#ag-intro::-webkit-media-controls,#ag-intro::-webkit-media-controls-start-playback-button,#ag-intro::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none}
 #ag-skip{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:3;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.55);color:#fff;font-size:13px;opacity:0;transition:opacity .4s}
 #ag-skip.on{opacity:1}
 #ag-wait{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#071910;text-align:center;padding:24px}
@@ -33,7 +35,7 @@ html,body{margin:0;height:100%;background:#000;color:#cbd5e1;font-family:'Noto S
 </style>
 </head>
 <body>
-<video id="ag-intro" playsinline webkit-playsinline preload="auto"></video>
+<video id="ag-intro" playsinline webkit-playsinline preload="auto" disablepictureinpicture poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></video>
 <button id="ag-skip" type="button">건너뛰기 ›</button>
 <div id="ag-wait"><div id="ag-spin"></div><div id="ag-msg">게임을 불러오는 중…</div><button id="ag-retry" type="button">다시 시도</button></div>
 <div id="ag-copy">© 2026 AI게임장. All rights reserved.</div>
@@ -47,7 +49,7 @@ function endIntro(){if(introDone)return;introDone=true;try{vid.pause();vid.remov
 function next(){if(!introDone||mounted)return;if(gameHtml!==null){mount(gameHtml);return}
  wait.className='on';if(failMsg){msg.textContent=failMsg;$('ag-spin').style.display='none';retry.style.display='inline-block'}}
 skip.onclick=endIntro;setTimeout(function(){skip.className='on'},1200);
-vid.addEventListener('ended',endIntro);vid.addEventListener('error',endIntro);
+vid.addEventListener('playing',function(){vid.className='show'});vid.addEventListener('ended',endIntro);vid.addEventListener('error',endIntro);
 vid.addEventListener('click',function(){if(vid.muted){vid.muted=false}});
 try{vid.src=INTRO;var p=vid.play();if(p&&p.catch)p.catch(function(){vid.muted=true;var q=vid.play();if(q&&q.catch)q.catch(endIntro)})}catch(e){endIntro()}
 setTimeout(function(){if(!introDone&&vid.readyState<2)endIntro()},5000);
